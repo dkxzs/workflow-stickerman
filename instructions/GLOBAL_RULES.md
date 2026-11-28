@@ -1,6 +1,6 @@
 # GLOBAL RULES — YOUTUBE CONTENT ENGINE
 
-> **Scope:** Applies to the **Stickman Explainer** pipeline (`engine/`, `instructions/`, `workflows/`). For the isolated **Whiteboard** pipeline, follow `.agent/skills/whiteboard-video/SKILL.md`.
+> **Scope:** Applies to the **Stickman Explainer** pipeline (`engine_stickman/`, `instructions/`, `workflows/`). For the isolated **Whiteboard** pipeline, follow `.agent/skills/whiteboard-video/SKILL.md`.
 
 ## 1. LANGUAGE & TARGET AUDIENCE
 
@@ -36,7 +36,7 @@ Every video must satisfy:
 
 ## 6. VISUAL & AUDIO CONSISTENCY
 
-- **Visuals (Stickman pipeline):** Maintain a clean, consistent 2D Stickman identity using `engine/vocab.py` assets; avoid mixing unrelated visual styles inside a Stickman video.
+- **Visuals (Stickman pipeline):** Maintain a clean, consistent 2D Stickman identity using `engine_stickman/vocab.py` assets; avoid mixing unrelated visual styles inside a Stickman video.
 - **Audio:** Prioritize natural delivery, accurate pronunciation, balanced levels, and subtle BGM that never overpowers narration. Always inspect actual rendered audio rather than trusting blind presets.
 
 ## 7. TECHNICAL & MONETIZATION RULES

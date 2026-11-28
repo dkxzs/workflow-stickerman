@@ -1,4 +1,4 @@
-// engine/vector_scene_renderer.mjs
+// engine_stickman/vector_scene_renderer.mjs
 // Stickman 2.0 1080p Scene Renderer
 // Supports:
 // - Sleek thin-line Stickman 2.0 with outfits, hair/hats, expressive faces & 2-segment limbs

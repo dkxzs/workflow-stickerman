@@ -2,7 +2,7 @@
 
 ## 1. PURPOSE AND CORE VISUAL IDENTITY
 
-This specification establishes the aesthetic standards and technical rules for the 2D Stickman visual identity across the entire channel. Every visual asset rendered by `AGENT-06-RENDER` (`engine/stickman_renderer.py`) must conform strictly to these guidelines.
+This specification establishes the aesthetic standards and technical rules for the 2D Stickman visual identity across the entire channel. Every visual asset rendered by `AGENT-06-RENDER` (`engine_stickman/stickman_renderer.py`) must conform strictly to these guidelines.
 
 The visual architecture is directly powered by the **`_ref_director` B-Mode Painted Puppet Engine** (`directing-stickman-videos`):
 - **Rich Painted Aesthetic**: Replaces primitive wireframe line drawings with authentic, hand-painted character layers, expressive facial features, textured environments, and soft ambient lighting.
@@ -108,5 +108,5 @@ All visual pop-ins and camera actions are paired with audio cues from the `_ref_
 ## 7. RENDER ENGINE COMPATIBILITY
 
 The rendering pipeline is driven by:
-- **`engine/stickman_renderer.py`**: Bridges `03_storyboard.json` and scene audio directly to `_ref_director`'s `b6_puppet.py` planar puppet compositor, rendering full 1080p/720p H.264 video.
+- **`engine_stickman/stickman_renderer.py`**: Bridges `03_storyboard.json` and scene audio directly to `_ref_director`'s `b6_puppet.py` planar puppet compositor, rendering full 1080p/720p H.264 video.
 - **Zero Legacy Pillow Lines**: Primitive line-drawing functions (`ImageDraw.line`) are completely retired. Every frame is a composite of real painted layers, puppet kinematics, and typography.

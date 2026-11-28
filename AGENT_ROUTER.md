@@ -5,7 +5,7 @@
 When the user asks for video ideas, topic discovery, or a new video **without an approved script/SRT**:
 - Run `.agent/skills/content-strategist/SKILL.md` first to vet open-niche US English topics through the **4-Gate Pass/Fail evidence check** (Demand, Supply Gap, Unique Angle, Visual Fit) and produce `projects/<project_id>/content-brief.md` for user approval.
 - Only after `content-brief.md` is approved, hand off to `stickman-video` (`Simply Stickman` — maps into `01_research.md` / `## Approved Concept` and proceeds to Step 03 Script) or `whiteboard-video` (`Simply Ink` — feeds directly into Step 0a `script.md`).
-- Never modify engine code in `engine/` or `engines/whiteboard/`.
+- Never modify engine code in `engine_stickman/` or `engine_whiteboard/`.
 
 ---
 
@@ -15,8 +15,8 @@ This repository contains **2 completely isolated video production engines**. Det
 
 | Request Type | Required Skill & Scope | Strictly Forbidden |
 |---|---|---|
-| **Stickman / Người que 2D** *(default YouTube Explainer)* | `.agent/skills/stickman-video/SKILL.md` + `instructions/`, `workflows/`, `templates/`, `engine/`, `projects/` | Do not read, run, or edit anything in `engines/whiteboard/`. |
-| **Whiteboard / Vẽ tay bảng trắng** | `.agent/skills/whiteboard-video/SKILL.md` + `engines/whiteboard/` (`.venv`, `scripts/`, `assets/`) + `projects/` | Do not use Stickman pipeline (`engine/`, `instructions/VISUAL_STICKMAN.md`, `templates/storyboard-schema.json`). |
+| **Stickman / Người que 2D** *(default YouTube Explainer)* | `.agent/skills/stickman-video/SKILL.md` + `instructions/`, `workflows/`, `templates/`, `engine_stickman/`, `projects/` | Do not read, run, or edit anything in `engine_whiteboard/`. |
+| **Whiteboard / Vẽ tay bảng trắng** | `.agent/skills/whiteboard-video/SKILL.md` + `engine_whiteboard/` (`.venv`, `scripts/`, `assets/`) + `projects/` | Do not use Stickman pipeline (`engine_stickman/`, `instructions/VISUAL_STICKMAN.md`, `templates/storyboard-schema.json`). |
 
 If the user has not specified which video type they want, ask one short clarifying question before creating files.
 
@@ -39,7 +39,7 @@ Follow instructions in this order (report conflicts clearly; never silently over
 - **Evidence before assumptions:** Never fabricate statistics, research findings, competitor metrics, quotes, or sources. Distinguish verified facts from estimates/hypotheses.
 - **No premature automation:** Do not modify engine code, install packages, or add paid APIs unless explicitly requested.
 - **Preserve project structure:** Do not rename, delete, or overwrite user-created project files without approval.
-- **Visuals are chosen, not drawn:** Pick `pose`, `mood`, `icon`, `camera`, `background`, and `sfx` strictly from `engine/vocab.py` (`python -m engine.vocab`). The Node renderer (`engine/auto_director.mjs`) draws everything.
+- **Visuals are chosen, not drawn:** Pick `pose`, `mood`, `icon`, `camera`, `background`, and `sfx` strictly from `engine_stickman/vocab.py` (`python -m engine_stickman.vocab`). The Node renderer (`engine_stickman/auto_director.mjs`) draws everything.
 - **Report honestly:** After each stage, report created/modified files, completed work, issues, items needing approval, and the next step. Never claim completion without verification.
 - **Channel niche status:** Niche remains pending research validation until explicitly approved by the user in `01_research.md`.
 
@@ -80,6 +80,6 @@ Execute stages strictly in order and **pause at every Gate for user sign-off**:
    - **Gate 1:** User approves topic/niche in `01_research.md`.
    - **Gate 2:** User approves concept angle, 3 titles, and thumbnail idea (recorded under `## Approved Concept`).
    - **Gate 3:** User approves and freezes `02_script.md`.
-   - **Gate 4:** `python -m engine.storyboard_validator projects/<project_id>/03_storyboard.json` reports `0 error(s)`.
-   - **Gate 4B:** User approves preview (`node engine/auto_director.mjs --project=<id> --preview=6`) before full render.
+   - **Gate 4:** `python -m engine_stickman.storyboard_validator projects/<project_id>/03_storyboard.json` reports `0 error(s)`.
+   - **Gate 4B:** User approves preview (`node engine_stickman/auto_director.mjs --project=<id> --preview=6`) before full render.
    - **Gate 5:** `qa_report.md` passes with zero unresolved copyright or quality flags.

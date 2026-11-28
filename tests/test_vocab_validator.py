@@ -9,10 +9,10 @@ import pytest
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, BASE)
 
-from engine import vocab  # noqa: E402
-from engine.icons import ICON_DRAWERS  # noqa: E402
-from engine.storyboard_validator import validate_storyboard  # noqa: E402
-from engine import stickman_renderer as sr  # noqa: E402
+from engine_stickman import vocab  # noqa: E402
+from engine_stickman.icons import ICON_DRAWERS  # noqa: E402
+from engine_stickman.storyboard_validator import validate_storyboard  # noqa: E402
+from engine_stickman import stickman_renderer as sr  # noqa: E402
 
 EXAMPLE = os.path.join(BASE, "templates", "storyboard-example.json")
 

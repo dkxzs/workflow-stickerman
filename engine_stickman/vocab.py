@@ -7,13 +7,13 @@ Why this file exists
 A weaker model (e.g. Gemini Flash) writes better storyboards when it must PICK
 values from a short closed list instead of inventing free text. Everything in
 this file is something the renderer / audio mixer really supports. The storyboard
-validator (engine/storyboard_validator.py) checks scenes against these lists and
+validator (engine_stickman/storyboard_validator.py) checks scenes against these lists and
 returns precise, fixable error messages.
 
-Print the cheat sheet any time with:   python -m engine.vocab
+Print the cheat sheet any time with:   python -m engine_stickman.vocab
 """
 
-# Character poses (rigs live in engine/character_renderer.mjs :: POSE_RIGS_V2 & engine/stickman_renderer.py :: POSE_RIGS)
+# Character poses (rigs live in engine_stickman/character_renderer.mjs :: POSE_RIGS_V2 & engine_stickman/stickman_renderer.py :: POSE_RIGS)
 POSES = (
     "idle_neutral",
     "thinking",
@@ -59,7 +59,7 @@ LAYOUTS = (
     "explainer_split", "story_action", "dialogue", "closeup", "custom_image",
 )
 
-# Icons for the info card shown next to the character (engine/icons.py)
+# Icons for the info card shown next to the character (engine_stickman/icons.py)
 ICONS = (
     "lightbulb", "brain", "clock", "bell_off", "lock", "phone", "mail_empty",
     "check", "cross", "question", "warning", "chart_up", "chart_down",
@@ -82,7 +82,7 @@ EXPRESSION_KEYWORDS = (
 )
 
 # SFX names a storyboard may use -> list of (file key, delay_ms, volume).
-# File keys are resolved to real files by engine/audio_mixer.py (SFX_FILES).
+# File keys are resolved to real files by engine_stickman/audio_mixer.py (SFX_FILES).
 # A name that maps to [] is allowed but plays silence (no file for it yet).
 SFX_RECIPES = {
     "pop": [("pop", 120, 0.6)],
@@ -96,7 +96,7 @@ SFX_RECIPES = {
                    ("click_1", 1200, 0.4), ("click_1", 1700, 0.4)],
     "record_scratch": [("scratch", 150, 0.8)],
     # No sound file in assets/audio/sfx yet — add e.g. ding.wav and map it in
-    # engine/audio_mixer.py :: SFX_FILES to enable these.
+    # engine_stickman/audio_mixer.py :: SFX_FILES to enable these.
     "ding": [],
     "subtle_chime": [],
     "calm_chime": [],

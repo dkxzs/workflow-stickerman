@@ -1,5 +1,5 @@
-// engine/icons.mjs
-// Flat vector SVG icons ported from engine/icons.py (matches engine/vocab.py :: ICONS).
+// engine_stickman/icons.mjs
+// Flat vector SVG icons ported from engine_stickman/icons.py (matches engine_stickman/vocab.py :: ICONS).
 
 const INK = '#1e1c1a';
 const WHITE = '#fbfaf8';

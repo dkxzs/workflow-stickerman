@@ -1,5 +1,5 @@
 # YouTube Content Engine (Stickman Pipeline) — Python Dependencies
-# Install: pip install -r engine/requirements.txt
+# Install: pip install -r engine_stickman/requirements.txt
 
 # Text-to-Speech (Step 05)
 edge-tts>=6.1.0

@@ -2,7 +2,7 @@
 """
 STICKMAN RENDERER — CRAZYMEI SOLO CHARACTER ENGINE (TIER A+)
 - Data-driven: reads pose / mood / position / camera / card / header from the storyboard
-  (allowed values: engine/vocab.py). The hand-written choreography for SCENE_001-006 only
+  (allowed values: engine_stickman/vocab.py). The hand-written choreography for SCENE_001-006 only
   runs in legacy mode (default for project video-001), so new projects are not polluted by it.
 - Balanced 16:9 Solo Composition:
   * Top Header: Centered headline with hand-drawn red wavy underline
@@ -39,9 +39,9 @@ except ImportError:
     imageio = None
 
 try:
-    from engine.vocab import POSES, MOODS, EXPRESSION_KEYWORDS
-    from engine.icons import draw_icon
-except ImportError:  # executed as `python engine/stickman_renderer.py`
+    from engine_stickman.vocab import POSES, MOODS, EXPRESSION_KEYWORDS
+    from engine_stickman.icons import draw_icon
+except ImportError:  # executed as `python engine_stickman/stickman_renderer.py`
     from vocab import POSES, MOODS, EXPRESSION_KEYWORDS
     from icons import draw_icon
 
@@ -159,7 +159,7 @@ def draw_lightbulb(draw_ctx, cx, cy, s):
 
 
 # --------------------------------------------------------------------------
-# Data-driven rig tables & helpers (allowed names live in engine/vocab.py)
+# Data-driven rig tables & helpers (allowed names live in engine_stickman/vocab.py)
 # --------------------------------------------------------------------------
 # Angles are screen-space degrees: 0 = right, 90 = down, 180 = left, -90 = up.
 POSE_RIGS = {

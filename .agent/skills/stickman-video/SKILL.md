@@ -1,13 +1,13 @@
 ---
 name: stickman-video
-description: Sản xuất video giải thích hoạt họa người que 2D (Stickman Explainer) cho YouTube theo quy trình 8 bước có kiểm soát chất lượng và các cổng duyệt (Approval Gates). Dùng khi người dùng yêu cầu làm video người que, stickman, hoặc video YouTube explainer theo luồng chuẩn của dự án. Tuyệt đối cô lập, không chạm vào `engines/whiteboard/`.
+description: Sản xuất video giải thích hoạt họa người que 2D (Stickman Explainer) cho YouTube theo quy trình 8 bước có kiểm soát chất lượng và các cổng duyệt (Approval Gates). Dùng khi người dùng yêu cầu làm video người que, stickman, hoặc video YouTube explainer theo luồng chuẩn của dự án. Tuyệt đối cô lập, không chạm vào `engine_whiteboard/`.
 ---
 
 # Stickman Video Skill (Luồng Người Que 2D)
 
 Luồng sản xuất video **2D Stickman Explainer** chuẩn hóa của `youtube-content-engine` (1920×1080, 30 FPS, ngôn ngữ mặc định tiếng Anh Mỹ tự nhiên trừ khi người dùng yêu cầu ngôn ngữ khác).
 
-> **Quy tắc cô lập:** Luồng này **chỉ** sử dụng `instructions/`, `workflows/`, `templates/`, `engine/`, `assets/` và `projects/`. **Tuyệt đối không** đọc, gọi script, hoặc ghi tệp vào `engines/whiteboard/`.
+> **Quy tắc cô lập:** Luồng này **chỉ** sử dụng `instructions/`, `workflows/`, `templates/`, `engine_stickman/`, `assets/` và `projects/`. **Tuyệt đối không** đọc, gọi script, hoặc ghi tệp vào `engine_whiteboard/`.
 
 ---
 
@@ -51,7 +51,7 @@ Thực hiện tuần tự, **dừng chờ người dùng duyệt ở mỗi Gate*
 
 ## 3. Nguyên tắc cốt lõi & Lệnh thực thi
 
-- **Chọn, không tự vẽ:** AI chỉ chọn `pose`, `mood`, `icon`, `camera`, `sfx` từ danh mục đóng trong `engine/vocab.py`; bộ dựng trong `engine/` sẽ vẽ SVG → PNG → MP4.
+- **Chọn, không tự vẽ:** AI chỉ chọn `pose`, `mood`, `icon`, `camera`, `sfx` từ danh mục đóng trong `engine_stickman/vocab.py`; bộ dựng trong `engine_stickman/` sẽ vẽ SVG → PNG → MP4.
 - **Đồng nhất mã cảnh:** `SCENE_001`, `SCENE_002`… trong `03_storyboard.json` phải khớp tuyệt đối với tệp trong `audio_scenes/` và `video_scenes/`.
 - **Đóng băng kịch bản:** Sau Gate 3, không tự ý sửa lời dẫn trong `02_script.md` mà không có xác nhận từ người dùng.
 - **Chuẩn schema:** Mọi storyboard phải hợp lệ theo `templates/storyboard-schema.json` (tham khảo mẫu `templates/storyboard-example.json`).
@@ -60,18 +60,18 @@ Thực hiện tuần tự, **dừng chờ người dùng duyệt ở mỗi Gate*
 
 ```bash
 # 1. Xem danh mục giá trị hợp lệ & kiểm tra storyboard (Gate 4)
-python -m engine.vocab
-python -m engine.storyboard_validator projects/<project_id>/03_storyboard.json
+python -m engine_stickman.vocab
+python -m engine_stickman.storyboard_validator projects/<project_id>/03_storyboard.json
 
 # 2. [TÙY CHỌN] Tạo contact sheet tĩnh để duyệt trước (Gate 4B)
-python engine/stickman_renderer.py --storyboard projects/<project_id>/03_storyboard.json --contact-sheet projects/<project_id>/contact_sheet.png
+python engine_stickman/stickman_renderer.py --storyboard projects/<project_id>/03_storyboard.json --contact-sheet projects/<project_id>/contact_sheet.png
 
 # 3. [ĐƯỜNG CHÍNH] Render bản xem thử 6 cảnh đầu hoặc toàn bộ video (Node SVG + Sharp + FFmpeg)
-node engine/auto_director.mjs --project=<project_id> --preview=6
-node engine/auto_director.mjs --project=<project_id>
+node engine_stickman/auto_director.mjs --project=<project_id> --preview=6
+node engine_stickman/auto_director.mjs --project=<project_id>
 
 # Nếu ffmpeg chưa có trong PATH, truyền FFMPEG_PATH:
-# PowerShell: $env:FFMPEG_PATH="C:\path\to\ffmpeg.exe"; node engine/auto_director.mjs --project=<project_id>
+# PowerShell: $env:FFMPEG_PATH="C:\path\to\ffmpeg.exe"; node engine_stickman/auto_director.mjs --project=<project_id>
 
 # 4. Chạy bộ kiểm thử tự động của engine Stickman
 node --test tests/*.test.mjs

@@ -1,4 +1,4 @@
-// engine/auto_director.mjs
+// engine_stickman/auto_director.mjs
 // Turnkey End-to-End Video Generator (1-Command Master Pipeline)
 // Integrates Voice Alignment, Dynamic LOD Backgrounds, Expressive Stickman & FFmpeg Muxing
 
@@ -27,7 +27,7 @@ const TEMP_SCENES_DIR = path.join(PROJECT_DIR, 'video_scenes_vector');
 const BGM_PATH = path.join(BASE_DIR, 'assets', 'audio', 'bgm', 'bgm-sneaky-snitch.mp3');
 const SFX_DIR = path.join(BASE_DIR, 'assets', 'audio', 'sfx');
 
-// SFX files & recipes synced with engine/vocab.py :: SFX_RECIPES
+// SFX files & recipes synced with engine_stickman/vocab.py :: SFX_RECIPES
 const SFX_FILES = {
   pop: path.join(SFX_DIR, 'click_003.ogg'),
   whoosh: path.join(SFX_DIR, 'swish-1.wav'),
@@ -67,7 +67,7 @@ if (!fs.existsSync(SB_PATH)) {
 
 // Validate storyboard before rendering
 const PYTHON = process.env.PYTHON_PATH || 'python';
-const valResult = spawnSync(PYTHON, ['-m', 'engine.storyboard_validator', SB_PATH], {
+const valResult = spawnSync(PYTHON, ['-m', 'engine_stickman.storyboard_validator', SB_PATH], {
   encoding: 'utf-8',
 });
 if (valResult.error) {

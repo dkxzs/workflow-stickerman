@@ -2,11 +2,11 @@
 """
 STORYBOARD VALIDATOR — Gate 4 ("Technical Validation") as a runnable tool.
 
-    python -m engine.storyboard_validator projects/video-002/03_storyboard.json
+    python -m engine_stickman.storyboard_validator projects/video-002/03_storyboard.json
 
 Checks, in order:
   1. JSON Schema   (templates/storyboard-schema.json)
-  2. Engine vocabulary (engine/vocab.py): things the renderer / mixer cannot draw or play
+  2. Engine vocabulary (engine_stickman/vocab.py): things the renderer / mixer cannot draw or play
   3. Pacing & layout rules from instructions/STORYBOARD_RULES.md (3.5 s rule, safe zones, 1-3 word cards)
   4. Files on disk (audio_file exists) when the storyboard lives in a project folder
 
@@ -21,8 +21,8 @@ import os
 import sys
 
 try:
-    from engine import vocab
-except ImportError:  # executed as `python engine/storyboard_validator.py`
+    from engine_stickman import vocab
+except ImportError:  # executed as `python engine_stickman/storyboard_validator.py`
     import vocab
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -194,7 +194,7 @@ def main(argv=None) -> int:
             print(f"WARNING {w}")
     print(f"\n{len(errors)} error(s), {len(warnings)} warning(s)")
     if errors or (args.strict and warnings):
-        print("\nFix the errors above, then run this command again. Allowed values: python -m engine.vocab")
+        print("\nFix the errors above, then run this command again. Allowed values: python -m engine_stickman.vocab")
         return 1
     print("Storyboard OK")
     return 0

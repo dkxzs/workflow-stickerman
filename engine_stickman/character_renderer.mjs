@@ -1,4 +1,4 @@
-// engine/character_renderer.mjs
+// engine_stickman/character_renderer.mjs
 // Stickman 2.0 — Expressive Thin-Line Cartoon Character Renderer
 // Inspired by sleek illustrated stickman explainers: thin crisp ink outlines,
 // warm skin tone with shading, colorful outfits, hair/hats, expressive hands & shoes,

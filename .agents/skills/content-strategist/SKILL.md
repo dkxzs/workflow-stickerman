@@ -7,7 +7,7 @@ description: Skill Tiền kỳ (Bước 0) săn chủ đề tiếng Anh ít cạ
 
 Skill này chạy ở **Bước 0** (trước `stickman-video` và `whiteboard-video`) nhằm bảo vệ kênh trước chính sách *Inauthentic / Mass-produced / Repetitious Content* của YouTube: chỉ chọn chủ đề **có cầu thật nhưng chưa bị làm nát**, mang **góc nhìn biên tập riêng**, và viết theo **nhân cách kênh rõ ràng, thoát văn mẫu AI**.
 
-> **Quy tắc cô lập:** Skill này chỉ làm nhiệm vụ nghiên cứu, sàng lọc chủ đề và xuất `projects/<project_id>/content-brief.md`. **Tuyệt đối không** sửa code trong `engine/` hay `engines/whiteboard/`.
+> **Quy tắc cô lập:** Skill này chỉ làm nhiệm vụ nghiên cứu, sàng lọc chủ đề và xuất `projects/<project_id>/content-brief.md`. **Tuyệt đối không** sửa code trong `engine_stickman/` hay `engine_whiteboard/`.
 
 - **Ngôn ngữ đầu ra nội dung video (cả 2 kênh):** **Tiếng Anh Mỹ tự nhiên (US English)** cho tiêu đề, thumbnail text, dàn ý/kịch bản và giọng đọc TTS.
 - **Ngôn ngữ trao đổi với người dùng:** Tiếng Việt (trừ khi người dùng yêu cầu khác).

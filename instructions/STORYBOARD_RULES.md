@@ -4,9 +4,9 @@
 
 Converts an approved spoken script (`projects/<project_id>/02_script.md`) into a machine-readable visual blueprint (`projects/<project_id>/03_storyboard.json`) executed by `AGENT-04-DIRECTOR` (Stage 04).
 
-- **TTS Engine:** `engine/tts_engine.py` reads `narration_text` and writes `actual_duration_sec`.
-- **Validator (Gate 4):** `python -m engine.storyboard_validator projects/<project_id>/03_storyboard.json` must report `0 error(s)`.
-- **Main Renderer:** `node engine/auto_director.mjs` renders SVG → PNG → MP4 using closed vocabulary values from `engine/vocab.py` (`python -m engine.vocab`).
+- **TTS Engine:** `engine_stickman/tts_engine.py` reads `narration_text` and writes `actual_duration_sec`.
+- **Validator (Gate 4):** `python -m engine_stickman.storyboard_validator projects/<project_id>/03_storyboard.json` must report `0 error(s)`.
+- **Main Renderer:** `node engine_stickman/auto_director.mjs` renders SVG → PNG → MP4 using closed vocabulary values from `engine_stickman/vocab.py` (`python -m engine_stickman.vocab`).
 
 ---
 
@@ -29,7 +29,7 @@ Every pose, prop, icon, and camera move must explain, demonstrate, or reinforce 
 ### 2.4 Character Acting Beats & Micro-Expressions
 Treat the stickman as an expressive actor rather than a static diagram:
 - Chain micro-actions across beats (e.g., eager anticipation → disappointed glance → placing prop down → thoughtful chin-rest → impulsive re-check).
-- Always pick specific `pose`, `mood`, `hand_prop`, and `camera` values from `engine/vocab.py` rather than generic descriptions.
+- Always pick specific `pose`, `mood`, `hand_prop`, and `camera` values from `engine_stickman/vocab.py` rather than generic descriptions.
 
 ---
 
@@ -62,5 +62,5 @@ Treat the stickman as an expressive actor rather than a static diagram:
 - Strictly valid UTF-8 JSON (no comments, no trailing commas, no markdown fences inside the file).
 - **Canonical Schema:** Must conform to [`templates/storyboard-schema.json`](../templates/storyboard-schema.json).
 - **Working Reference:** Follow [`templates/storyboard-example.json`](../templates/storyboard-example.json) for exact field names and structure.
-- **Closed Vocabulary:** All values for `pose`, `mood`, `icon`, `background`, `camera`, and `sfx` must exist in `engine/vocab.py` (run `python -m engine.vocab` to inspect).
+- **Closed Vocabulary:** All values for `pose`, `mood`, `icon`, `background`, `camera`, and `sfx` must exist in `engine_stickman/vocab.py` (run `python -m engine_stickman.vocab` to inspect).
 - **Canonical Duration Fields:** Use `estimated_duration_sec` and `actual_duration_sec` only (legacy aliases are disallowed).

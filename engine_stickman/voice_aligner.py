@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-engine/voice_aligner.py
+engine_stickman/voice_aligner.py
 Transcribes an audio file and extracts word-level & sentence-level timestamps
 using faster-whisper (runs 100% locally & offline for 0 VNĐ).
 """

@@ -1,4 +1,4 @@
-// engine/backgrounds.mjs
+// engine_stickman/backgrounds.mjs
 // Flexible Background Library: Supports Colorful 2D Illustrated Image Backgrounds (assets/backgrounds/)
 // with automatic fallback to Procedural SVG Backgrounds.
 

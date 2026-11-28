@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import sharp from 'sharp';
-import { renderSceneFrameSVG, esc, POSE_RIGS, easeOutBack } from '../engine/vector_scene_renderer.mjs';
-import { iconSVG } from '../engine/icons.mjs';
+import { renderSceneFrameSVG, esc, POSE_RIGS, easeOutBack } from '../engine_stickman/vector_scene_renderer.mjs';
+import { iconSVG } from '../engine_stickman/icons.mjs';
 
 const stripDataUris = (svg) => svg.replace(/data:image\/[^"']+/g, 'DATA_URI');
 

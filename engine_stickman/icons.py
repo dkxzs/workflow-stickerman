@@ -4,7 +4,7 @@ ICON LIBRARY — flat vector icons drawn with Pillow for the info card.
 
 Every icon is drawn around the point (cx, cy) and fits in roughly a 110x110
 box when s == 1 (s is the pixel scale, i.e. SS_SCALE in the renderer).
-The names here must match engine/vocab.py :: ICONS (a test enforces this).
+The names here must match engine_stickman/vocab.py :: ICONS (a test enforces this).
 """
 
 import math
